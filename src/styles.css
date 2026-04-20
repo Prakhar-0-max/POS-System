@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --secondary: #ec4899;
+  
+  /* Mapped "dark" variable names to LIGHT hex values to effortlessly switch theme */
+  --dark-bg: #f8fafc;
+  --dark-surface: #ffffff;
+  --dark-surface-hover: #f1f5f9;
+  --text-light: #0f172a;
+  --text-muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--text-light);
+  overflow-x: hidden;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--dark-bg); }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* Form Controls Reset */
+.form-control, .form-select {
+  background-color: var(--dark-surface) !important;
+  border: 1px solid #cbd5e1 !important;
+  color: var(--text-light) !important;
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--dark-surface) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.15) !important;
+  color: var(--text-light) !important;
+}
+.form-control::placeholder { color: var(--text-muted); }
+
+/* Card custom */
+.card {
+  background-color: var(--dark-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Button overrides */
+.btn-primary { background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); }
+.text-primary { color: var(--primary) !important; }
+
+/* Light Theme Overrides for hardcoded bootstrap dark utility classes */
+.bg-dark { background-color: var(--dark-surface) !important; }
+.text-white, .text-light { color: var(--text-light) !important; }
+.table-dark { --bs-table-bg: transparent; --bs-table-color: var(--text-light); border-color: #e2e8f0; }
+.table-dark th { border-bottom-color: #cbd5e1; }
+.border-secondary { border-color: #e2e8f0 !important; }
+.text-white-50 { color: #64748b !important; }
+.navbar-dark .navbar-brand, .navbar-dark .nav-link { color: var(--text-light) !important; }

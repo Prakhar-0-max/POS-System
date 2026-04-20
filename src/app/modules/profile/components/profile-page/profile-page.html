@@ -1,0 +1,35 @@
+<div class="row pt-2 pb-4">
+  <div class="col-md-8 mx-auto">
+    <div class="card glass-panel border-0" *ngIf="user$ | async as user">
+      <div class="card-body p-5">
+        <div class="d-flex align-items-center mb-4 pb-4 border-bottom border-secondary">
+          <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-4"
+            style="width: 80px; height: 80px; font-size: 32px">
+            <i class="bi bi-person"></i>
+          </div>
+          <div>
+            <h3 class="fw-bold mb-1">{{ user.name }}</h3>
+            <span class="badge bg-secondary">{{ user.role | uppercase }}</span>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="p-3 bg-dark rounded border border-secondary">
+              <small class="text-muted text-uppercase fw-bold d-block mb-1">Email Address</small>
+              <div class="text-light fw-medium"><i class="bi bi-envelope me-2 text-primary"></i>{{ user.email }}</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-dark rounded border border-secondary">
+              <small class="text-muted text-uppercase fw-bold d-block mb-1">User ID</small>
+              <div class="text-light font-monospace"><i class="bi bi-hash me-2 text-primary"></i>{{ user.id }}</div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>

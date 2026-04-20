@@ -1,0 +1,41 @@
+<nav class="bg-white border-b border-slate-200 mb-6 px-6 py-4 flex justify-between items-center shadow-sm rounded-2xl">
+  <div class="flex items-center">
+    <h2 class="text-xl font-bold text-slate-800 m-0">Dashboard</h2>
+  </div>
+
+  <div class="flex items-center gap-5">
+    <div class="flex items-center gap-3">
+      <a routerLink="/cart" class="relative flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 font-bold rounded-full transition-all hover:bg-indigo-600 hover:text-white shadow-sm hover:shadow-md" title="Cart">
+        <i class="bi bi-cart3 text-lg"></i>
+        <span class="text-sm tracking-wide">Cart</span>
+        <span *ngIf="(cartItemCount$ | async) as count" class="absolute -top-1.5 -right-1.5 flex items-center justify-center min-w-[20px] h-5 px-1 bg-red-500 text-white text-[10px] font-black rounded-full shadow-sm border-2 border-white">
+          {{ count }}
+        </span>
+      </a>
+      
+      <button (click)="logout()" class="relative flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 font-bold rounded-full transition-all hover:bg-red-500 hover:text-white shadow-sm hover:shadow-md" title="Logout">
+        <i class="bi bi-box-arrow-right text-lg"></i>
+        <span class="text-sm tracking-wide">Logout</span>
+      </button>
+    </div>
+    
+    <div class="relative group" *ngIf="currentUser$ | async as user">
+      <button class="flex items-center gap-3 pr-2 pl-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-all cursor-pointer shadow-sm">
+        <div class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm">
+          {{ user.name.charAt(0) | uppercase }}
+        </div>
+        <span class="text-sm font-semibold text-slate-700">{{ user.name }}</span>
+        <i class="bi bi-chevron-down text-slate-400 text-xs"></i>
+      </button>
+      
+      <!-- Dropdown menu on hover -->
+      <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 shadow-xl rounded-xl overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right z-50">
+        <div class="p-1">
+          <a routerLink="/profile" class="flex items-center px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-indigo-600 rounded-lg transition-colors cursor-pointer">
+            <i class="bi bi-person mr-3"></i>Profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,74 @@
+﻿<div class="flex justify-center items-center py-6 min-h-[calc(100vh-140px)]">
+  <!-- Left Column - Mock Stripe Form -->
+  <div class="w-full max-w-xl">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/50 p-8 md:p-10">
+      <div class="text-center mb-8">
+        <h3 class="text-3xl font-bold text-slate-800 tracking-tight m-0">Checkout</h3>
+        <p class="text-slate-500 mt-2">Complete your payment securely</p>
+      </div>
+
+      <!-- Payment Alert Mock -->
+      <div class="bg-indigo-50 text-indigo-900 border border-indigo-200 rounded-xl mb-8 p-4 flex items-center shadow-sm">
+        <i class="bi bi-shield-check text-indigo-600 text-3xl mr-4"></i>
+        <div>
+          <h6 class="mb-0.5 font-bold">Test Environment</h6>
+          <small class="text-indigo-700 font-medium">You can use any mock digits for card details.</small>
+        </div>
+      </div>
+
+      <form [formGroup]="paymentForm" (ngSubmit)="processPayment()" class="space-y-5">
+        
+        <!-- Name -->
+        <div>
+          <label class="block text-slate-600 text-sm font-semibold mb-2">Name on card</label>
+          <input type="text" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 shadow-sm transition-all shadow-sm" formControlName="cardName" placeholder="Jane Doe">
+        </div>
+
+        <!-- Card Number -->
+        <div>
+          <label class="block text-slate-600 text-sm font-semibold mb-2">Card number</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <i class="bi bi-credit-card text-slate-400 text-lg"></i>
+            </div>
+            <input type="text" class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 shadow-sm transition-all" formControlName="cardNumber" placeholder="0000 0000 0000 0000 text-lg font-mono tracking-wider">
+          </div>
+        </div>
+
+        <!-- Expiry & CVC -->
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <label class="block text-slate-600 text-sm font-semibold mb-2">Expiration date</label>
+            <input type="text" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 shadow-sm transition-all" formControlName="expiry" placeholder="MM/YY">
+          </div>
+          <div>
+            <label class="block text-slate-600 text-sm font-semibold mb-2">CVC</label>
+            <div class="relative">
+              <input type="text" class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all shadow-sm" formControlName="cvc" placeholder="123">
+              <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none" title="3 digits on back of card">
+                <i class="bi bi-question-circle text-slate-400"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-md hover:shadow-lg shadow-indigo-200 transition-all mt-4 disabled:opacity-70 disabled:cursor-not-allowed group relative overflow-hidden" [disabled]="paymentForm.invalid || isProcessing">
+          <span *ngIf="!isProcessing" class="text-lg relative z-10">Pay {{ totalAmount | number:'1.0-0' }}</span>
+          <span *ngIf="isProcessing" class="flex items-center justify-center relative z-10 text-lg">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Processing...
+          </span>
+          <div class="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+        </button>
+
+      </form>
+      
+      <div class="text-center mt-6">
+        <small class="text-slate-400 font-medium flex items-center justify-center gap-1.5"><i class="bi bi-lock-fill"></i> Payments are mock secure with Angular POS Tailwind UI</small>
+      </div>
+    </div>
+  </div>
+</div>

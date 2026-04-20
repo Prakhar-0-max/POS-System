@@ -1,0 +1,13 @@
+<div *ngIf="!(isLoggedIn$ | async)">
+  <router-outlet></router-outlet>
+</div>
+
+<div *ngIf="isLoggedIn$ | async" class="flex h-screen bg-slate-50 overflow-hidden">
+  <app-sidebar></app-sidebar>
+  <div class="flex flex-col flex-1 w-full overflow-hidden">
+    <app-navbar></app-navbar>
+    <main class="flex-1 overflow-y-auto bg-slate-50 p-6 scroll-smooth">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<aside
+  class="w-64 bg-white border-r border-slate-200 h-screen flex flex-col flex-shrink-0 shadow-sm relative z-40 transition-all duration-300">
+  <div class="px-6 py-8">
+    <div class="flex items-center gap-3 mb-1">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0">
+        <i class="bi bi-box-seam-fill"></i>
+      </div>
+      <h3 class="text-2xl font-bold tracking-tight text-slate-800 m-0 leading-none"><span
+          class="text-indigo-600">POS</span></h3>
+    </div>
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-11">Management System</span>
+  </div>
+
+  <nav class="flex-1 px-4 space-y-1.5 mt-2 overflow-y-auto overflow-x-hidden">
+    <a *ngFor="let item of menuItems" [routerLink]="item.route"
+      routerLinkActive="bg-indigo-50 !text-indigo-700 font-semibold shadow-sm"
+      class="flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-all duration-200 group font-medium cursor-pointer">
+      <i
+        [class]="'bi ' + item.icon + ' text-xl mr-3 transition-transform duration-200 group-hover:scale-110 group-[.bg-indigo-50]:text-indigo-600'"></i>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+</aside>
