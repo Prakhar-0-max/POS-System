@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PaymentRoutingModule } from './payment-routing-module';
 import { PaymentPage } from './components/payment-page/payment-page';
 
@@ -9,7 +9,8 @@ import { PaymentPage } from './components/payment-page/payment-page';
   imports: [
     CommonModule,
     PaymentRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ]
 })
 export class PaymentModule { }

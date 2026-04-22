@@ -7,6 +7,7 @@ C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\ja
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\controller\CartController.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\controller\ProductController.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\model\Order.java
+C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\controller\ReportController.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\service\OrderService.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\controller\AuthController.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\service\AuthService.java
@@ -16,6 +17,7 @@ C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\ja
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\model\CartItem.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\repository\OrderItemRepository.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\model\User.java
+C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\dto\ProductSalesDTO.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\service\ProductService.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\repository\ProductRepository.java
 C:\Users\MI\OneDrive\Desktop\New-Projects\angular-pos-system\backend\src\main\java\com\pos\backend\repository\CartRepository.java

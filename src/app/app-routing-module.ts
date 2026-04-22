@@ -11,6 +11,7 @@ const routes: Routes = [
   { path: 'payment', canActivate: [authGuard], loadChildren: () => import('./modules/payment/payment-module').then(m => m.PaymentModule) },
   { path: 'orders', canActivate: [authGuard], loadChildren: () => import('./modules/orders/orders-module').then(m => m.OrdersModule) },
   { path: 'profile', canActivate: [authGuard], loadChildren: () => import('./modules/profile/profile-module').then(m => m.ProfileModule) },
+  { path: 'reports', canActivate: [authGuard], loadChildren: () => import('./modules/reports/reports-module').then(m => m.ReportsModule) },
   { path: '**', redirectTo: 'dashboard' }
 ];
 

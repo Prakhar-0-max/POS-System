@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs/operators';
 import { User } from '../models/user.model';
 import { Router } from '@angular/router';
+import { ToastService } from './toast';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class AuthService {
   public currentUser$: Observable<User | null>;
   private apiUrl = 'http://localhost:8080/api/auth';
 
-  constructor(private router: Router, private http: HttpClient) {
+  constructor(private router: Router, private http: HttpClient, private toastService: ToastService) {
     const userJson = localStorage.getItem('posUser');
     this.currentUserSubject = new BehaviorSubject<User | null>(userJson ? JSON.parse(userJson) : null);
     this.currentUser$ = this.currentUserSubject.asObservable();
@@ -28,6 +29,7 @@ export class AuthService {
       tap(user => {
         localStorage.setItem('posUser', JSON.stringify(user));
         this.currentUserSubject.next(user);
+        this.toastService.showSuccess(`Welcome back, ${user.name}!`, 'Login Successful');
         this.router.navigate(['/dashboard']);
       })
     );
@@ -36,7 +38,7 @@ export class AuthService {
   signup(name: string, email: string, password: string): Observable<User> {
      return this.http.post<User>(`${this.apiUrl}/signup`, { name, email, password }).pipe(
        tap(() => {
-         // Route to login page after successful signup
+         this.toastService.showSuccess('Account created successfully!', 'Signup Complete');
          this.router.navigate(['/login']);
        })
      );

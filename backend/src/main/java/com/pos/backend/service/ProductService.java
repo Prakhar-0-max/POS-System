@@ -18,6 +18,10 @@ public class ProductService {
         return productRepository.findAll();
     }
 
+    public List<Product> getLowStockProducts() {
+        return productRepository.findByStockLessThan(5);
+    }
+
     public Optional<Product> getProductById(Long id) {
         return productRepository.findById(id);
     }
