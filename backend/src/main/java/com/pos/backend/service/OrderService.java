@@ -19,6 +19,9 @@ public class OrderService {
     private UserRepository userRepository;
 
     @Autowired
+    private com.pos.backend.repository.ProductRepository productRepository;
+
+    @Autowired
     private CartService cartService;
 
     public Order createOrder(Long userId, String paymentMethod) {
@@ -38,9 +41,16 @@ public class OrderService {
 
         double totalAmount = 0;
         for (CartItem item : cart.getItems()) {
-            OrderItem orderItem = new OrderItem(order, item.getProduct(), item.getQuantity(), item.getProduct().getPrice());
+            Product product = item.getProduct();
+            OrderItem orderItem = new OrderItem(order, product, item.getQuantity(), product.getPrice());
             order.getItems().add(orderItem);
             totalAmount += orderItem.getSubtotal();
+            
+            // Deduct stock statically or save via repo
+            if (product.getStock() != null && product.getStock() >= item.getQuantity()) {
+                product.setStock(product.getStock() - item.getQuantity());
+                productRepository.save(product);
+            }
         }
 
         order.setTotalAmount(totalAmount);

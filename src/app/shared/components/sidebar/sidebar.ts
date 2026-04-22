@@ -15,6 +15,7 @@ export class Sidebar {
     { label: 'Products', icon: 'bi-box-seam', route: '/products' },
     { label: 'Cart Checkout', icon: 'bi-cart', route: '/cart' },
     { label: 'Order History', icon: 'bi-clock-history', route: '/orders' },
+    { label: 'Reports', icon: 'bi-graph-up-arrow', route: '/reports' },
     { label: 'Profile', icon: 'bi-person', route: '/profile' }
   ];
 

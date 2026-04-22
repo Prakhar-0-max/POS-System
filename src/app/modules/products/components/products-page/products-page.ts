@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ProductService } from '../../../../core/services/product';
 import { CartService } from '../../../../core/services/cart';
 import { Product } from '../../../../core/models/product.model';
+import { ToastService } from '../../../../core/services/toast';
 
 @Component({
   selector: 'app-products-page',
@@ -18,41 +19,31 @@ export class ProductsPage implements OnInit {
   searchTerm: string = '';
   selectedCategory: string = 'All';
 
-  // Pagination
-  currentPage: number = 1;
-  itemsPerPage: number = 6;
-  totalPages: number = 1;
-
   constructor(
     private productService: ProductService,
-    private cartService: CartService
+    private cartService: CartService,
+    private cdr: ChangeDetectorRef,
+    private toastService: ToastService
   ) {}
 
-  // Failsafe Mock Products directly in code
-  mockProducts: Product[] = [
-    { id: 1, name: 'Espresso', description: 'Rich espresso shot', price: 99, category: 'Coffee', stock: 44, image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&q=80' },
-    { id: 2, name: 'Cappuccino', description: 'Classic cappuccino', price: 149, category: 'Coffee', stock: 31, image: 'https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=500&q=80' },
-    { id: 3, name: 'Portafilter', description: 'Fresh coffee', price: 299, category: 'Coffee', stock: 28, image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&q=80' },
-    { id: 4, name: 'Cold Brew', description: 'Chilled cold brew', price: 139, category: 'Cold Drinks', stock: 15, image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80' },
-    { id: 5, name: 'Matcha Latte', description: 'Matcha Green Tea', price: 199, category: 'Tea', stock: 6, image: 'https://images.unsplash.com/photo-1536281140929-e8bf6cd36274?w=500&q=80' },
-    { id: 6, name: 'Croissant', description: 'Buttery flaky pastry', price: 99, category: 'Pastry', stock: 50, image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80' },
-    { id: 7, name: 'Blueberry Muffin', description: 'Fresh muffin', price: 149, category: 'Pastry', stock: 24, image: 'https://images.unsplash.com/photo-1525423235703-6c285d74010e?w=500&q=80' },
-    { id: 8, name: 'Avocado Toast', description: 'Healthy avocado toast', price: 249, category: 'Food', stock: 10, image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?w=500&q=80' }
-  ];
-
   ngOnInit(): void {
-    // 1. Instantly load static code data so it NEVER shows blank/disappears
-    this.handleData(this.mockProducts);
+    // Fetch from backend strictly
+    this.fetchProducts();
+  }
 
-    // 2. Fetch from backend and overwrite if successful
+  fetchProducts() {
     this.productService.getProducts().subscribe({
       next: (data) => {
         if (data && data.length > 0) {
+          console.log('Products fetched from API:', data);
           this.handleData(data);
+        } else {
+          this.handleData([]); // Support empty states properly
         }
       },
       error: (e) => {
-        console.error('API failed, keeping hardcoded fallback products.', e);
+        console.error('API failed to fetch products.', e);
+        this.handleData([]);
       }
     });
   }
@@ -63,6 +54,7 @@ export class ProductsPage implements OnInit {
     this.categories = ['All', ...Array.from(new Set(cats))];
     this.selectedCategory = 'All';
     this.filterProducts();
+    this.cdr.detectChanges(); // Explicitly force angular to update UI with API state
   }
 
   filterProducts() {
@@ -86,30 +78,9 @@ export class ProductsPage implements OnInit {
     }
 
     this.filteredProducts = filtered;
-    this.totalPages = Math.ceil(this.filteredProducts.length / this.itemsPerPage) || 1;
-    if(this.currentPage < 1 || isNaN(this.currentPage) || this.currentPage > this.totalPages) {
-        this.currentPage = 1;
-    }
-
-    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
-    this.paginatedProductsList = this.filteredProducts.slice(startIndex, startIndex + this.itemsPerPage);
-
-    // Ultimate brute force fallback for render fails
-    if (this.paginatedProductsList.length === 0 && this.products && this.products.length > 0 && (!this.searchTerm || this.searchTerm.trim() === '')) {
-       this.paginatedProductsList = this.products.slice(0, this.itemsPerPage);
-    }
   }
 
-  changePage(page: number) {
-    if (page >= 1 && page <= this.totalPages) {
-      this.currentPage = page;
-      this.filterProducts();
-    }
-  }
 
-  getPagesArray(): number[] {
-    return Array(this.totalPages).fill(0).map((x, i) => i + 1);
-  }
 
   addToCart(product: Product) {
     this.cartService.addToCart(product, 1);
@@ -144,30 +115,46 @@ export class ProductsPage implements OnInit {
   }
 
   saveProduct() {
+    if (!this.productForm.name || !this.productForm.price || !this.productForm.stock || !this.productForm.category) {
+      this.toastService.showWarning('Please fill out all required fields.', 'Validation Error');
+      return;
+    }
+
     if (this.editingProduct) {
       const updatedProduct = { ...this.editingProduct, ...this.productForm };
-      this.productService.updateProduct(updatedProduct).subscribe(() => {
-        const index = this.products.findIndex(p => p.id === updatedProduct.id);
-        if (index > -1) this.products[index] = updatedProduct;
-        this.filterProducts();
-        this.closeModal();
+      this.productService.updateProduct(updatedProduct).subscribe({
+        next: () => {
+          this.toastService.showInfo(`Product "${updatedProduct.name}" was updated.`, 'Product Updated');
+          this.fetchProducts();
+          this.closeModal();
+        },
+        error: (err) => this.toastService.showError('Failed to update product: ' + err.message)
       });
     } else {
-      const newProduct = { ...this.productForm, id: 0 as any };
-      this.productService.addProduct(newProduct).subscribe(product => {
-        this.products.push(product);
-        this.productService.getCategories().subscribe(cats => this.categories = cats);
-        this.filterProducts();
-        this.closeModal();
+      const newProduct = { ...this.productForm, id: undefined as any }; // Let backend generate ID
+      this.productService.addProduct(newProduct).subscribe({
+        next: (product) => {
+          this.toastService.showSuccess(`Product "${product.name}" added successfully.`, 'Product Added');
+          this.fetchProducts();
+          this.closeModal();
+        },
+        error: (err) => this.toastService.showError('Failed to add product: ' + err.message)
       });
     }
   }
 
   deleteProduct(id: string | number) {
+    const productToDelete = this.products.find(p => p.id === id);
     this.productService.deleteProduct(id).subscribe(success => {
       if (success) {
         this.products = this.products.filter(p => p.id !== id);
         this.filterProducts();
+        
+        if (productToDelete) {
+           this.toastService.showWarning(`Product "${productToDelete.name}" deleted.`, 'Product Deleted');
+        }
+      } else {
+        this.toastService.showError('Failed to delete product.');
       }
     });
   }
